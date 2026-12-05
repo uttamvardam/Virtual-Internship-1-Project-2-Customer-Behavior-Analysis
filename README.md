@@ -247,9 +247,8 @@ The notebook currently uses a machine-specific absolute Windows path to load the
 ```text
 customer-behavior-analysis/
 ├── README.md
-├── Untitled.ipynb
-└── data/
-    └── ecommerce_data.csv   # include only if permitted
+├── Customer Behavior Analysis.ipynb
+
 ```
 
 ## Conclusion
