@@ -1,12 +1,11 @@
 # Customer Behavior Analysis
 
+![Customer Behavior Analysis Presentation](<img width="698" height="353" alt="Demo" src="https://github.com/user-attachments/assets/06acc5ad-8d6d-4ad4-ab46-dde9e8bea316" />
+)
+
 ## 🌐 Live Presentation
 
 [➤ Click here to view the live presentation](https://uttamvardam.github.io/Virtual-Internship-1-Project-2-Customer-Behavior-Analysis/)
-
-### 📸 Presentation Preview
-
-![Customer Behavior Analysis Presentation](presentation-preview.png)
 
 A Python-based exploratory and statistical analysis of e-commerce customer behavior, focused on customer demographics, spending, website engagement, purchase frequency, and cross-sell conversion.
 
