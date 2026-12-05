@@ -1,6 +1,12 @@
 # Customer Behavior Analysis
 
-🌐 **[View Live Presentation](https://uttamvardam.github.io/Virtual-Internship-1-Project-2-Customer-Behavior-Analysis/)**
+## 🌐 Live Presentation
+
+[➤ Click here to view the live presentation](https://uttamvardam.github.io/Virtual-Internship-1-Project-2-Customer-Behavior-Analysis/)
+
+### 📸 Presentation Preview
+
+![Customer Behavior Analysis Presentation](presentation-preview.png)
 
 A Python-based exploratory and statistical analysis of e-commerce customer behavior, focused on customer demographics, spending, website engagement, purchase frequency, and cross-sell conversion.
 
