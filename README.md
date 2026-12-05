@@ -1,6 +1,7 @@
 # Customer Behavior Analysis
 
-<img width="1000" height="600" alt="Demo" src="https://github.com/user-attachments/assets/54b7e2dc-a7d5-4d48-8a88-103336b4f138" />
+<img width="1000" height="500" alt="Picture8" src="https://github.com/user-attachments/assets/d74ebb7b-cd80-45fa-86c0-6fdd4df40a89" />
+
 
 ## 🌐 Live Presentation
 
