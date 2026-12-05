@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Behavior Analysis — Stakeholder Presentation</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      .slide-card { display: block !important; page-break-after: always; margin-bottom: 1.5rem; }
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-animate { animation: slideFade 0.2s ease-out; }
+  </style>
+</head>
+<body class="bg-[var(--background,#f1f5f9)] text-[var(--foreground,#0f172a)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4">
+
+    <!-- Executive Presenter Bar -->
+    <header class="no-print bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Active Slide Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-2.5 h-7 rounded-full bg-[var(--primary,#2563eb)] shrink-0"></div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
+              Customer Behavior Analysis
+            </h1>
+            <div id="activeSlideLabel" class="text-xs text-[var(--muted-foreground,#475569)] truncate">
+              01 · Executive Title
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Presenter Controls -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="overviewBtn" type="button" title="Slide Overview (G)"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border,#cbd5e1)] bg-[var(--background,#f8fafc)] hover:border-[var(--primary,#2563eb)] transition-colors cursor-pointer">
+            Slides Grid
+          </button>
+          <button id="toggleModeBtn" type="button"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border,#cbd5e1)] bg-[var(--background,#f8fafc)] hover:border-[var(--primary,#2563eb)] transition-colors cursor-pointer">
+            All Slides
+          </button>
+          <button id="fullscreenBtn" type="button" title="Toggle Fullscreen (F)"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border,#cbd5e1)] bg-[var(--background,#f8fafc)] hover:border-[var(--primary,#2563eb)] transition-colors cursor-pointer hidden sm:inline-flex items-center">
+            Fullscreen
+          </button>
+          <div id="navControls" class="flex items-center gap-1 pl-1 border-l border-[var(--card-border,#e2e8f0)]">
+            <button id="prevBtn" type="button" title="Previous Slide (←)"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border,#cbd5e1)] bg-[var(--background,#f8fafc)] hover:border-[var(--primary,#2563eb)] disabled:opacity-40 cursor-pointer">
+              ←
+            </button>
+            <span id="slideCounter" class="px-2 py-1 text-xs font-mono tabular-nums text-[var(--muted-foreground,#475569)]">
+              1 / 14
+            </span>
+            <button id="nextBtn" type="button" title="Next Slide (→)"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] hover:opacity-90 disabled:opacity-40 cursor-pointer">
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sleek Progress Track -->
+      <div class="h-1 w-full bg-[var(--background,#f1f5f9)]">
+        <div id="progressBar" class="h-full bg-[var(--primary,#2563eb)] transition-all duration-200" style="width: 7.14%"></div>
+      </div>
+    </header>
+
+    <!-- Collapsible Slide Overview Grid (Replaces Clunky Horizontal Scrollbar) -->
+    <section id="slideGridPanel" class="no-print hidden bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] rounded-2xl p-4 shadow-md space-y-3">
+      <div class="flex items-center justify-between border-b border-[var(--card-border,#e2e8f0)] pb-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground,#475569)]">Jump to Slide</span>
+        <button id="closeGridBtn" type="button" class="text-xs font-medium text-[var(--muted-foreground,#475569)] hover:text-[var(--foreground,#0f172a)] cursor-pointer">Close ✕</button>
+      </div>
+      <div id="slideGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Slides Container -->
+    <main id="slidesContainer" class="space-y-6">
+
+      <!-- SLIDE 1: TITLE & HEADLINE KPIS -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="1. Executive Title">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 01 · Executive Briefing</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">10 Statistical Questions · One Slide Each</span>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+            E-Commerce Customer Behavior Analysis
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground,#475569)] max-w-3xl leading-relaxed">
+            Statistical evaluation of <strong class="text-[var(--foreground,#0f172a)]">1,000 customer profiles</strong> across demographics, spending distribution, website engagement, and cross-sell performance — translating 10 analytical questions into actionable revenue, retention, and merchandising strategy.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-2">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] border-l-4 border-l-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)] space-y-1">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Mean vs. Median Spend (Q2)</div>
+            <div class="text-2xl font-bold tabular-nums text-[var(--primary,#2563eb)]">$238.23</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Median $200 · 95% CI [$228.57, $247.89]</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] border-l-4 border-l-[var(--success,#059669)] bg-[var(--background,#f8fafc)] space-y-1">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Engagement–Purchase Link (Q5)</div>
+            <div class="text-2xl font-bold tabular-nums text-[var(--success,#059669)]">r = 0.9376</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">~87.9% shared linear variance (R²)</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] border-l-4 border-l-[var(--warning,#d97706)] bg-[var(--background,#f8fafc)] space-y-1">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">High-Value Reach (Q8)</div>
+            <div class="text-2xl font-bold tabular-nums text-[var(--warning,#d97706)]">39.6%</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">396 customers (&gt;5 buys OR &gt;$300)</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] border-l-4 border-l-[var(--accent,#7c3aed)] bg-[var(--background,#f8fafc)] space-y-1">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Cross-Sell Conversion (Q10)</div>
+            <div class="text-2xl font-bold tabular-nums text-[var(--accent,#7c3aed)]">35.1%</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">135 of 385 frequent buyers (≥5) exceed 80%</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">
+          <strong class="text-[var(--foreground,#0f172a)]">Key Insight:</strong> Most customers spend around the lower end, while a few high spenders raise the average. Customers who spend more time on the website tend to make more purchases (<span class="font-mono">r = 0.9376</span>). Also, all customers with over 80% cross-sell conversion had made at least 5 purchases.
+        </div>
+      </section>
+
+      <!-- SLIDE 2: DATA FOUNDATION & EXECUTIVE THEMES -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="2. Data &amp; Themes">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 02 · Data Foundation &amp; Strategic Themes</span>
+          <span class="text-xs font-medium text-[var(--success,#059669)]">Audit Status: Clean</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="space-y-3">
+            <h3 class="text-lg font-semibold">Data Quality &amp; Schema Audit</h3>
+            <div class="overflow-x-auto border border-[var(--card-border,#e2e8f0)] rounded-xl">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-[var(--background,#f8fafc)] border-b border-[var(--card-border,#e2e8f0)]">
+                  <tr>
+                    <th class="p-2.5 font-semibold">Column</th>
+                    <th class="p-2.5 font-semibold">Type</th>
+                    <th class="p-2.5 font-semibold">Nulls</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--card-border,#e2e8f0)]">
+                  <tr><td class="p-2.5 font-mono text-xs">cust_id</td><td class="p-2.5">object</td><td class="p-2.5 font-semibold text-[var(--success,#059669)]">0</td></tr>
+                  <tr><td class="p-2.5 font-mono text-xs">gender</td><td class="p-2.5">object</td><td class="p-2.5 font-semibold text-[var(--success,#059669)]">0</td></tr>
+                  <tr><td class="p-2.5 font-mono text-xs">age</td><td class="p-2.5">int64</td><td class="p-2.5 font-semibold text-[var(--success,#059669)]">0</td></tr>
+                  <tr><td class="p-2.5 font-mono text-xs">no_of_purchases</td><td class="p-2.5">int64</td><td class="p-2.5 font-semibold text-[var(--success,#059669)]">0</td></tr>
+                  <tr><td class="p-2.5 font-mono text-xs">amount_spend</td><td class="p-2.5">int64</td><td class="p-2.5 font-semibold text-[var(--success,#059669)]">0</td></tr>
+                  <tr><td class="p-2.5 font-mono text-xs">time_spent_on_site</td><td class="p-2.5">float64</td><td class="p-2.5 font-semibold text-[var(--success,#059669)]">0</td></tr>
+                  <tr><td class="p-2.5 font-mono text-xs">cross_sell_conversion_rate</td><td class="p-2.5">float64 (0–1)</td><td class="p-2.5 font-semibold text-[var(--success,#059669)]">0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)]">
+              Verified <strong class="text-[var(--foreground,#0f172a)]">1,000 rows</strong>, <strong class="text-[var(--foreground,#0f172a)]">0 missing values</strong>, and <strong class="text-[var(--foreground,#0f172a)]">0 duplicate records</strong>. Note: <span class="font-mono">cross_sell_conversion_rate</span> is stored as a 0–1 decimal (max observed: <span class="font-mono">0.9970</span>).
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-lg font-semibold">Three Core Business Pillars</h3>
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] border-l-4 border-l-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)]">
+                <div class="text-sm font-semibold text-[var(--primary,#2563eb)]">1. Spending Skew &amp; Tiered Value (Q2, Q4, Q6, Q7, Q9)</div>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] mt-1">
+                  Spending is right-skewed: typical (median) spend is $200, while top-quartile shoppers (&gt;$320) pull the mean to $238.23 (95% CI: $228.57–$247.89).
+                </p>
+              </div>
+              <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] border-l-4 border-l-[var(--success,#059669)] bg-[var(--background,#f8fafc)]">
+                <div class="text-sm font-semibold text-[var(--success,#059669)]">2. Engagement Fuels Frequency (Q3, Q5)</div>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] mt-1">
+                  Site time varies widely (45.17 ± 16.67), and correlates near-linearly with purchase count (<span class="font-mono">r = 0.9376</span>).
+                </p>
+              </div>
+              <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] border-l-4 border-l-[var(--warning,#d97706)] bg-[var(--background,#f8fafc)]">
+                <div class="text-sm font-semibold text-[var(--warning,#d97706)]">3. Frequency Unlocks Cross-Sell (Q8, Q10)</div>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] mt-1">
+                  39.6% of customers are high-frequency or high-spend, and 100% of elite cross-sell converters (&gt;80%) come from the 5+ purchases/month cohort.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Q1 AGE RANGE -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="3. Q1: Age Range">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 03 · Question 1 Analysis</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">Demographic Span</span>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-lg sm:text-xl font-bold">Q1: What is the range of customer age in the dataset?</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">Measuring minimum-to-maximum demographic reach across the 1,000-customer base.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] text-center">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Minimum Age</div>
+            <div class="text-3xl font-bold tabular-nums mt-1">18 <span class="text-sm font-normal text-[var(--muted-foreground,#475569)]">yrs</span></div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] text-center">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Maximum Age</div>
+            <div class="text-3xl font-bold tabular-nums mt-1">65 <span class="text-sm font-normal text-[var(--muted-foreground,#475569)]">yrs</span></div>
+          </div>
+          <div class="p-4 rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)] text-center">
+            <div class="text-xs text-[var(--primary,#2563eb)] font-semibold">Total Age Range</div>
+            <div class="text-3xl font-bold tabular-nums text-[var(--primary,#2563eb)] mt-1">47 <span class="text-sm font-normal">yrs</span></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] space-y-3">
+          <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Adult Working-Age Spectrum Covered (18–65)</div>
+          <div class="relative pt-2 pb-4">
+            <div class="h-3 rounded-full bg-[var(--border,#cbd5e1)] overflow-hidden flex">
+              <div class="h-full bg-[var(--chart-1,#2563eb)]" style="width: 25%"></div>
+              <div class="h-full bg-[var(--chart-2,#0ea5e9)]" style="width: 30%"></div>
+              <div class="h-full bg-[var(--chart-3,#10b981)]" style="width: 25%"></div>
+              <div class="h-full bg-[var(--chart-4,#8b5cf6)]" style="width: 20%"></div>
+            </div>
+            <div class="flex justify-between text-xs text-[var(--muted-foreground,#475569)] mt-2 tabular-nums">
+              <span>18 (Gen Z)</span>
+              <span>~30 (Millennials)</span>
+              <span>~45 (Gen X)</span>
+              <span>65 (Early Boomers)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">Analytical Insight</h4>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+              Our active customer base spans the entire working-age adult lifecycle (<strong class="text-[var(--foreground,#0f172a)]">47 years</strong>), from entry-level young adults (18) to retirement-age shoppers (65), with no underage or extreme senior outliers.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">Stakeholder Action &amp; Limitation</h4>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+              A 47-year span demands age-inclusive UX and multi-channel messaging. <strong class="text-[var(--foreground,#0f172a)]">Next step:</strong> Because range only captures extremes, run age-bracket density &amp; spend profiling (e.g., 18–25, 26–35, 36–50, 51–65) to pinpoint core revenue cohorts.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Q2 CENTRAL TENDENCY -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="4. Q2: Spend Centrality">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 04 · Question 2 Analysis</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">Central Tendency Benchmarking</span>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold">Q2: Mean, Median, and Mode of Customer Spending</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">Measuring typical vs. average customer order value across <span class="font-mono">amount_spend</span> (N = 1,000).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] border-l-4 border-l-[var(--error,#dc2626)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Mean Spend</div>
+            <div class="text-3xl font-bold tabular-nums text-[var(--error,#dc2626)] mt-1">$238.23</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Arithmetic average (+19.1% vs. median)</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] border-l-4 border-l-[var(--warning,#d97706)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Median Spend</div>
+            <div class="text-3xl font-bold tabular-nums text-[var(--warning,#d97706)] mt-1">$200.00</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Typical customer midpoint (50th pct)</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] border-l-4 border-l-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Mode Spend</div>
+            <div class="text-3xl font-bold tabular-nums text-[var(--primary,#2563eb)] mt-1">$240</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Single most frequent spend cluster</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] space-y-3">
+          <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Central Tendency Comparison (USD)</div>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-center gap-3">
+              <span class="w-16 font-semibold text-[var(--warning,#d97706)]">Median</span>
+              <div class="flex-1 h-5 rounded-md bg-[var(--border,#cbd5e1)] overflow-hidden">
+                <div class="h-full bg-[var(--warning,#d97706)] rounded-md" style="width: 66.7%"></div>
+              </div>
+              <span class="w-16 text-right font-bold tabular-nums">$200.00</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-16 font-semibold text-[var(--error,#dc2626)]">Mean</span>
+              <div class="flex-1 h-5 rounded-md bg-[var(--border,#cbd5e1)] overflow-hidden">
+                <div class="h-full bg-[var(--error,#dc2626)] rounded-md" style="width: 79.4%"></div>
+              </div>
+              <span class="w-16 text-right font-bold tabular-nums">$238.23</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-16 font-semibold text-[var(--primary,#2563eb)]">Mode</span>
+              <div class="flex-1 h-5 rounded-md bg-[var(--border,#cbd5e1)] overflow-hidden">
+                <div class="h-full bg-[var(--primary,#2563eb)] rounded-md" style="width: 80.0%"></div>
+              </div>
+              <span class="w-16 text-right font-bold tabular-nums">$240.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">Analytical Insights</h4>
+            <ul class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] space-y-1.5 list-disc pl-4">
+              <li><strong class="text-[var(--foreground,#0f172a)]">+19.1% Mean-to-Median Gap:</strong> Mean ($238.23) sits $38.23 above the Median ($200.00), showing high-value spenders elevate the overall average.</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">$240 Price-Tier Clustering:</strong> Mode ($240) exceeds the median, matching observed spend increments (e.g., $60, $120, $240, $360) around a popular bundle or cart tier.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">Stakeholder Impact</h4>
+            <ul class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] space-y-1.5 list-disc pl-4">
+              <li><strong class="text-[var(--foreground,#0f172a)]">Forecasting Discipline:</strong> Anchor typical-customer unit economics to the Median ($200) and use the Mean ($238.23) for aggregate top-line revenue planning.</li>
+              <li><strong class="text-[var(--foreground,#0f172a)]">Merchandising Lever:</strong> Place free-shipping or loyalty bonus thresholds at $250–$280—just above the $240 mode—to capture easy basket expansion.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Q3 TIME SPENT VARIABILITY -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="5. Q3: Site Time">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 05 · Question 3 Analysis</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">Website Engagement Dispersion</span>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold">Q3: Variance &amp; Standard Deviation of Time Spent on Site</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">Evaluating how consistently customers engage on-site (<span class="font-mono">time_spent_on_site</span>).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Average Time</div>
+            <div class="text-2xl font-bold tabular-nums mt-1">45.17</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Mean site duration (dataset units)</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Variance (s²)</div>
+            <div class="text-2xl font-bold tabular-nums mt-1">277.78</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Squared dispersion around mean</div>
+          </div>
+          <div class="p-4 rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--primary,#2563eb)] font-semibold">Standard Deviation (s)</div>
+            <div class="text-2xl font-bold tabular-nums text-[var(--primary,#2563eb)] mt-1">16.67</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">CV ≈ 36.9% · ±1 SD: 28.50 – 61.84</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] space-y-2">
+          <div class="flex justify-between text-xs text-[var(--muted-foreground,#475569)]">
+            <span>Quick-Session Buyers (&lt;28.50)</span>
+            <span class="font-semibold text-[var(--foreground,#0f172a)]">Typical ±1 SD Band (28.50 – 61.84)</span>
+            <span>Deep Browsers (&gt;61.84)</span>
+          </div>
+          <div class="h-4 rounded-full bg-[var(--border,#cbd5e1)] flex overflow-hidden">
+            <div class="h-full bg-[var(--chart-5,#f59e0b)]" style="width: 22%"></div>
+            <div class="h-full bg-[var(--chart-1,#2563eb)]" style="width: 56%"></div>
+            <div class="h-full bg-[var(--chart-3,#10b981)]" style="width: 22%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">Analytical Insight</h4>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+              A Coefficient of Variation of <strong class="text-[var(--foreground,#0f172a)]">36.9%</strong> (16.67 / 45.17) reflects substantial behavioral spread rather than uniform browsing. Customers cluster across fast transactional sessions and extended discovery sessions.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">UX &amp; Product Strategy</h4>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+              Avoid one-size-fits-all UX: deploy <strong class="text-[var(--foreground,#0f172a)]">one-click reorder</strong> for low-time purposeful buyers, and <strong class="text-[var(--foreground,#0f172a)]">personalized discovery carousels</strong> to extend and monetize longer sessions (see Q5). Note: confirm whether unit represents minutes/month or minutes/session.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Q4 IQR & SPENDING SEGMENTATION -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="6. Q4: Spend IQR">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 06 · Question 4 Analysis</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">Dispersion &amp; Customer Tiering</span>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold">Q4: Interquartile Range (IQR) of Customer Spending</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">Quantifying middle-50% spending spread to structure commercial customer tiers.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Q1 (25th Percentile)</div>
+            <div class="text-2xl font-bold tabular-nums mt-1">$120.00</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Bottom 25% spend ≤ $120</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Q3 (75th Percentile)</div>
+            <div class="text-2xl font-bold tabular-nums mt-1">$320.00</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Top 25% spend ≥ $320</div>
+          </div>
+          <div class="p-4 rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--primary,#2563eb)] font-semibold">IQR (Q3 − Q1)</div>
+            <div class="text-2xl font-bold tabular-nums text-[var(--primary,#2563eb)] mt-1">$200.00</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Middle 50% span $120–$320</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] overflow-x-auto">
+          <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)] mb-2">Quartile Segmentation &amp; Tukey Upper Fence ($620)</div>
+          <svg viewBox="0 0 680 120" class="w-full min-w-[480px] h-auto" role="img" aria-label="Quartile scale showing Q1 $120, Median $200, Q3 $320, IQR $200, Upper Fence $620">
+            <line x1="40" y1="55" x2="630" y2="55" stroke="var(--border,#cbd5e1)" stroke-width="3"/>
+            <rect x="140" y="32" width="220" height="46" rx="6" fill="var(--chart-2,#0ea5e9)" fill-opacity="0.22" stroke="var(--chart-2,#0ea5e9)" stroke-width="2.5"/>
+            <line x1="228" y1="32" x2="228" y2="78" stroke="var(--warning,#d97706)" stroke-width="3"/>
+            <text x="140" y="22" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="12" font-weight="bold">Q1: $120</text>
+            <text x="228" y="98" text-anchor="middle" fill="var(--warning,#d97706)" font-size="12" font-weight="bold">Median: $200</text>
+            <text x="360" y="22" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="12" font-weight="bold">Q3: $320</text>
+            <text x="250" y="59" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="12" font-weight="bold">IQR = $200</text>
+            <line x1="590" y1="40" x2="590" y2="70" stroke="var(--error,#dc2626)" stroke-width="2" stroke-dasharray="3 3"/>
+            <text x="590" y="24" text-anchor="middle" fill="var(--error,#dc2626)" font-size="12">Outlier Fence: $620</text>
+            <text x="590" y="96" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12">(Q3 + 1.5×IQR)</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Entry Tier (≤ $120, 25%)</div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Focus on first-to-second order activation, low-friction bundles, and onboarding promos.</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs font-semibold text-[var(--primary,#2563eb)]">Core Tier ($120–$320, 50%)</div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Notice Q1→Median is $80 while Median→Q3 is $120 — asymmetric upper growth potential.</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs font-semibold text-[var(--success,#059669)]">Premium Tier (≥ $320, 25%)</div>
+            <p class="text-xs text-[var(--muted-foreground,#475569)] mt-1">High-margin segment; statistical outliers above $620 warrant dedicated VIP concierge care.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Q5 CORRELATION -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="7. Q5: Correlation">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 07 · Question 5 Analysis</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">Engagement-to-Purchase Driver</span>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold">Q5: Relationship Between Time Spent on Site &amp; Number of Purchases</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">Pearson linear correlation analysis between <span class="font-mono">time_spent_on_site</span> and <span class="font-mono">no_of_purchases</span>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-center">
+          <div class="p-5 rounded-xl border-2 border-[var(--success,#059669)] bg-[var(--background,#f8fafc)] text-center space-y-2">
+            <div class="text-xs font-semibold text-[var(--success,#059669)] uppercase">Pearson Correlation</div>
+            <div class="text-4xl font-bold tabular-nums text-[var(--success,#059669)]">r = 0.9376</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Very Strong Positive Linear Relationship</div>
+            <div class="pt-2 border-t border-[var(--card-border,#e2e8f0)] text-xs text-[var(--foreground,#0f172a)] tabular-nums">
+              Shared Variance (R²) ≈ <strong>87.9%</strong>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] space-y-3">
+            <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)]">Correlation Strength Scale (-1.0 to +1.0)</div>
+            <div class="relative pt-2 pb-1">
+              <div class="h-3 rounded-full bg-[var(--border,#cbd5e1)] relative">
+                <div class="absolute left-1/2 top-0 h-3 rounded-r-full bg-[var(--success,#059669)]" style="width: 46.88%"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[var(--foreground,#0f172a)] border-2 border-[var(--background,#f8fafc)]" style="left: calc(96.88% - 8px)"></div>
+              </div>
+              <div class="flex justify-between text-xs text-[var(--muted-foreground,#475569)] mt-2 tabular-nums">
+                <span>-1.0 (Perfect Neg)</span>
+                <span>0.0 (None)</span>
+                <span class="text-[var(--success,#059669)] font-bold">+0.9376 (Observed)</span>
+                <span>+1.0</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="p-3 rounded-lg border border-[var(--card-border,#e2e8f0)] bg-[var(--card,#ffffff)]">
+                <div class="text-xs font-semibold">Core Insight</div>
+                <p class="text-xs text-[var(--muted-foreground,#475569)] mt-1">
+                  This is the strongest behavioral signal in the study: customers who spend more time on-site consistently complete substantially more purchases.
+                </p>
+              </div>
+              <div class="p-3 rounded-lg border border-[var(--card-border,#e2e8f0)] bg-[var(--card,#ffffff)]">
+                <div class="text-xs font-semibold">Causal Caution</div>
+                <p class="text-xs text-[var(--muted-foreground,#475569)] mt-1">
+                  Correlation ≠ one-way causation: making more orders naturally accumulates site time, AND sticky UX encourages repeat buying. Run A/B tests on session-extending features to verify incremental lift.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Q6 Z-SCORE BENCHMARKING -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="8. Q6: $450 Z-Score">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 08 · Question 6 Analysis</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">Individual Customer Benchmarking</span>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold">Q6: Z-Score Comparison for a Customer Spending $450</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">Standardizing individual spending relative to the dataset average (<span class="font-mono">Z = (X − μ) / σ</span>).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Population Mean &amp; SD</div>
+            <div class="text-2xl font-bold tabular-nums mt-1">$238.23 <span class="text-sm font-normal text-[var(--muted-foreground,#475569)]">± $155.94</span></div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Baseline spending dispersion</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Target Customer Spend</div>
+            <div class="text-2xl font-bold tabular-nums mt-1">$450.00</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">+$211.77 above dataset average</div>
+          </div>
+          <div class="p-4 rounded-xl border-2 border-[var(--success,#059669)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs font-semibold text-[var(--success,#059669)]">Calculated Z-Score</div>
+            <div class="text-3xl font-bold tabular-nums text-[var(--success,#059669)] mt-1">Z = +1.36</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Spends above average (0 &lt; Z ≤ 2)</div>
+          </div>
+        </div>
+
+        <!-- Z-Score Scale SVG -->
+        <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] overflow-x-auto">
+          <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)] mb-2">Standard Deviation Position Scale (Z = -1 to +2.5)</div>
+          <svg viewBox="0 0 680 120" class="w-full min-w-[480px] h-auto" role="img" aria-label="Z-score scale showing Mean $238.23 at Z=0, Q3 $320, $450 spender at Z=+1.36, and Z=+2 VIP threshold at $550.11">
+            <line x1="50" y1="60" x2="630" y2="60" stroke="var(--border,#cbd5e1)" stroke-width="4"/>
+            <!-- Highlight from Z=0 (x=215) to Z=1.36 (x=440) -->
+            <line x1="215" y1="60" x2="440" y2="60" stroke="var(--success,#059669)" stroke-width="6"/>
+            <!-- Ticks -->
+            <circle cx="215" cy="60" r="6" fill="var(--warning,#d97706)"/>
+            <text x="215" y="34" text-anchor="middle" fill="var(--warning,#d97706)" font-size="12" font-weight="bold">Z = 0 ($238.23)</text>
+            <text x="215" y="92" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12">Average</text>
+
+            <circle cx="440" cy="60" r="8" fill="var(--success,#059669)"/>
+            <text x="440" y="30" text-anchor="middle" fill="var(--success,#059669)" font-size="12" font-weight="bold">Z = +1.36 ($450)</text>
+            <text x="440" y="92" text-anchor="middle" fill="var(--success,#059669)" font-size="12" font-weight="bold">Rising VIP</text>
+
+            <line x1="547" y1="45" x2="547" y2="75" stroke="var(--accent,#7c3aed)" stroke-width="2.5" stroke-dasharray="3 3"/>
+            <text x="547" y="30" text-anchor="middle" fill="var(--accent,#7c3aed)" font-size="12" font-weight="bold">Z = +2 ($550.11)</text>
+            <text x="547" y="92" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12">High-Value Cutoff</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">Analytical Insight</h4>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+              At <strong class="text-[var(--foreground,#0f172a)]">$450 (Z = +1.36)</strong>, this customer spends well above both the mean ($238.23) and the 75th percentile ($320), sitting in the upper tier just short of the notebook's strict <span class="font-mono">Z &gt; 2</span> extreme high-value cutoff (&gt;$550.11).
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">CRM Action &amp; Statistical Nuance</h4>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+              Treat $450+ customers (<span class="font-mono">Z ≥ 1.36</span>) as <strong class="text-[var(--foreground,#0f172a)]">Rising VIPs</strong> targeted for loyalty upgrades toward $550+. <strong class="text-[var(--foreground,#0f172a)]">Caveat:</strong> Because spending is right-skewed (Q7), pair Z-scores with empirical percentile ranks for automated CRM tiers.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Q7 SKEWNESS ANALYSIS -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="9. Q7: Spend Skewness">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 09 · Question 7 Analysis</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">Spending Distribution Shape</span>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold">Q7: Skewness of the Customer Spending Distribution</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">Evaluating symmetry vs. tail concentration across <span class="font-mono">amount_spend</span> (30-bin histogram + KDE).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border-2 border-[var(--success,#059669)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs font-semibold text-[var(--success,#059669)]">Observed Skewness</div>
+            <div class="text-2xl font-bold text-[var(--success,#059669)] mt-1">Right-Skewed</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Positive skew (Skewness &gt; 0)</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Mean vs. Median Proof</div>
+            <div class="text-2xl font-bold tabular-nums mt-1">$238.23 &gt; $200</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Mean pulled rightward by upper tail</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Core vs. Upper Tail</div>
+            <div class="text-2xl font-bold tabular-nums mt-1">Top 25% ≥ $320</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">Heavy spenders stretch distribution</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] overflow-x-auto">
+          <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)] mb-2">Right-Skewed Distribution Curve (Mean vs. Median Alignment)</div>
+          <svg viewBox="0 0 680 160" class="w-full min-w-[480px] h-auto" role="img" aria-label="Right-skewed spending curve showing Median $200 to the left of Mean $238.23 and a long upper tail">
+            <path d="M 30 124 C 70 122, 95 48, 145 35 C 195 22, 230 38, 290 65 C 360 95, 460 116, 650 123 L 650 124 L 30 124 Z"
+                  fill="var(--chart-1,#2563eb)" fill-opacity="0.18" stroke="var(--chart-1,#2563eb)" stroke-width="2.5"/>
+            <line x1="30" y1="124" x2="650" y2="124" stroke="var(--border,#cbd5e1)" stroke-width="1.5"/>
+            <line x1="210" y1="24" x2="210" y2="124" stroke="var(--warning,#d97706)" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <text x="210" y="16" text-anchor="middle" fill="var(--warning,#d97706)" font-size="12" font-weight="bold">Median: $200</text>
+            <line x1="265" y1="40" x2="265" y2="124" stroke="var(--error,#dc2626)" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <text x="265" y="144" text-anchor="middle" fill="var(--error,#dc2626)" font-size="12" font-weight="bold">Mean: $238.23</text>
+            <text x="515" y="96" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12" font-weight="bold">Long Right Tail (High Spenders)</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">Analytical Insight</h4>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+              The majority of customers cluster in lower-to-moderate spending bands around the <strong class="text-[var(--foreground,#0f172a)]">$200 median</strong>, while a smaller cohort of high-spending customers creates a long upper tail extending past <strong class="text-[var(--foreground,#0f172a)]">$320+</strong>.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">Executive Reporting Takeaway</h4>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+              In skewed revenue data, relying only on averages hides how typical shoppers behave and exaggerates Gaussian percentile assumptions. Always pair <strong class="text-[var(--foreground,#0f172a)]">Median + IQR</strong> with <strong class="text-[var(--foreground,#0f172a)]">Mean</strong> in monthly executive dashboards.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Q8 OR PROBABILITY -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="10. Q8: Audience Size">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 10 · Question 8 Analysis</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">Union Probability &amp; Campaign Targeting</span>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold">Q8: Probability of &gt;5 Purchases OR &gt;$300 Spend</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">Inclusion–Exclusion calculation across N = 1,000 customers: <span class="font-mono">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</span>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-center">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] overflow-x-auto">
+            <svg viewBox="0 0 460 220" class="w-full min-w-[340px] h-auto" role="img" aria-label="Venn diagram showing 116 only >5 purchases, 139 both conditions, 141 only >$300 spend, 604 neither">
+              <circle cx="165" cy="110" r="82" fill="var(--chart-1,#2563eb)" fill-opacity="0.20" stroke="var(--chart-1,#2563eb)" stroke-width="2.5"/>
+              <circle cx="295" cy="110" r="82" fill="var(--chart-3,#10b981)" fill-opacity="0.20" stroke="var(--chart-3,#10b981)" stroke-width="2.5"/>
+              <text x="125" y="98" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="14" font-weight="bold">116</text>
+              <text x="125" y="116" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12">Only &gt;5 buys</text>
+              <text x="230" y="98" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="15" font-weight="bold">139</text>
+              <text x="230" y="116" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="12">Both (13.9%)</text>
+              <text x="335" y="98" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="14" font-weight="bold">141</text>
+              <text x="335" y="116" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12">Only &gt;$300</text>
+              <text x="230" y="210" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12">Total Union = 396 (39.6%) · Remaining 604 (60.4%) meet neither</text>
+            </svg>
+          </div>
+
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+                <div class="text-xs text-[var(--muted-foreground,#475569)]">&gt;5 Purchases</div>
+                <div class="text-xl font-bold tabular-nums">255 <span class="text-xs font-normal text-[var(--muted-foreground,#475569)]">(25.5%)</span></div>
+              </div>
+              <div class="p-3.5 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+                <div class="text-xs text-[var(--muted-foreground,#475569)]">&gt;$300 Spend</div>
+                <div class="text-xl font-bold tabular-nums">280 <span class="text-xs font-normal text-[var(--muted-foreground,#475569)]">(28.0%)</span></div>
+              </div>
+              <div class="p-3.5 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+                <div class="text-xs text-[var(--muted-foreground,#475569)]">Overlap (Both)</div>
+                <div class="text-xl font-bold tabular-nums">139 <span class="text-xs font-normal text-[var(--muted-foreground,#475569)]">(13.9%)</span></div>
+              </div>
+              <div class="p-3.5 rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)]">
+                <div class="text-xs text-[var(--primary,#2563eb)] font-semibold">Combined Reach</div>
+                <div class="text-xl font-bold tabular-nums text-[var(--primary,#2563eb)]">396 <span class="text-xs font-normal">(39.6%)</span></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+              <h4 class="text-sm font-semibold mb-1.5">Segmented Campaign Playbook</h4>
+              <ul class="text-xs text-[var(--muted-foreground,#475569)] space-y-1 list-disc pl-4">
+                <li><strong class="text-[var(--foreground,#0f172a)]">139 Dual Champions (13.9%):</strong> VIP loyalty lock-in &amp; early access.</li>
+                <li><strong class="text-[var(--foreground,#0f172a)]">116 Frequent / Lower-Spend (11.6%):</strong> Bundle &amp; AOV upsell targets.</li>
+                <li><strong class="text-[var(--foreground,#0f172a)]">141 Big-Ticket / Lower-Freq (14.1%):</strong> Replenishment &amp; cadence nudges.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Q9 95% CONFIDENCE INTERVAL -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="11. Q9: 95% Spend CI">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 11 · Question 9 Analysis</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">Population Parameter Precision</span>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold">Q9: 95% Confidence Interval for True Average Customer Spend</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">Estimating the population mean spend range using <span class="font-mono">x̄ ± Z × (s / √n)</span> at 95% confidence (N = 1,000, Z = 1.96).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Sample Mean (x̄)</div>
+            <div class="text-2xl font-bold tabular-nums mt-1">$238.23</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">SD = $155.94 · N = 1,000</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs text-[var(--muted-foreground,#475569)]">Margin of Error</div>
+            <div class="text-2xl font-bold tabular-nums mt-1">±$9.66</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">±4.05% band (Z-critical = 1.96)</div>
+          </div>
+          <div class="p-4 rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)]">
+            <div class="text-xs font-semibold text-[var(--primary,#2563eb)]">95% Confidence Interval</div>
+            <div class="text-2xl font-bold tabular-nums text-[var(--primary,#2563eb)] mt-1">$228.57 – $247.89</div>
+            <div class="text-xs text-[var(--muted-foreground,#475569)] mt-1">True population mean range</div>
+          </div>
+        </div>
+
+        <!-- Confidence Interval Visual -->
+        <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] overflow-x-auto">
+          <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)] mb-2">Estimated True Average Spend (95% Confidence Range)</div>
+          <svg viewBox="0 0 680 176" class="w-full min-w-[460px] h-auto" role="img" aria-label="Bell curve showing 95% confidence range from $228.57 to $247.89 centered on sample mean $238.23">
+            <!-- Shaded 95% central confidence region (x=200 to x=480) -->
+            <path d="M 200 128 L 200 113 C 235 98, 285 36, 340 36 C 395 36, 445 98, 480 113 L 480 128 Z"
+                  fill="var(--chart-1,#2563eb)" fill-opacity="0.22"/>
+            <!-- Full sampling distribution curve -->
+            <path d="M 85 128 C 145 127, 175 123, 200 113 C 235 98, 285 36, 340 36 C 395 36, 445 98, 480 113 C 505 123, 535 127, 595 128"
+                  fill="none" stroke="var(--chart-1,#2563eb)" stroke-width="2.5"/>
+            <!-- Baseline -->
+            <line x1="75" y1="128" x2="605" y2="128" stroke="var(--border,#cbd5e1)" stroke-width="1.5"/>
+            <!-- Center Mean Line -->
+            <line x1="340" y1="36" x2="340" y2="128" stroke="var(--error,#dc2626)" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="340" cy="36" r="5" fill="var(--error,#dc2626)"/>
+            <text x="340" y="22" text-anchor="middle" fill="var(--error,#dc2626)" font-size="12" font-weight="bold">Sample Mean: $238.23</text>
+            <!-- Lower & Upper 95% Bounds -->
+            <line x1="200" y1="92" x2="200" y2="134" stroke="var(--primary,#2563eb)" stroke-width="2"/>
+            <line x1="480" y1="92" x2="480" y2="134" stroke="var(--primary,#2563eb)" stroke-width="2"/>
+            <text x="190" y="88" text-anchor="end" fill="var(--primary,#2563eb)" font-size="12" font-weight="bold">Lower: $228.57</text>
+            <text x="490" y="88" text-anchor="start" fill="var(--primary,#2563eb)" font-size="12" font-weight="bold">Upper: $247.89</text>
+            <!-- Inside shaded region label -->
+            <text x="340" y="100" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="12" font-weight="bold">95% Confidence</text>
+            <!-- Margin of Error span labels -->
+            <text x="270" y="146" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12">← −$9.66</text>
+            <text x="410" y="146" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12">+$9.66 →</text>
+            <!-- Bottom plain-English summary -->
+            <text x="340" y="168" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12">95% confident true average spend lies between $228.57 and $247.89 (±4.05% margin of error)</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">Analytical Insight</h4>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+              With <strong class="text-[var(--foreground,#0f172a)]">N = 1,000</strong>, the Central Limit Theorem ensures high estimate stability despite individual spend variability (SD = $155.94), narrowing uncertainty to just <strong class="text-[var(--foreground,#0f172a)]">±$9.66 (±4.05%)</strong>.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)]">
+            <h4 class="text-sm font-semibold mb-1.5">Finance &amp; Revenue Planning</h4>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)] leading-relaxed">
+              Finance can budget expected revenue per 1,000 active customers between <strong class="text-[var(--foreground,#0f172a)]">$228.6K (conservative floor)</strong> and <strong class="text-[var(--foreground,#0f172a)]">$247.9K (upside)</strong> with 95% statistical confidence.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Q10 CONDITIONAL & BAYES INSIGHT -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="12. Q10: Cross-Sell">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 12 · Question 10 Analysis</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">Conditional Probability</span>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold">Q10: Frequent Purchases (≥5) &amp; High Cross-Sell Conversion (&gt;80%)</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">
+            Frequent buyers (<span class="font-mono">no_of_purchases ≥ 5</span>): 385 customers (38.5%) · High cross-sell (<span class="font-mono">&gt;0.80</span>): 135 customers (13.5%).
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl border-2 border-[var(--primary,#2563eb)] bg-[var(--background,#f8fafc)] space-y-2">
+          <div class="text-xs font-semibold text-[var(--primary,#2563eb)] uppercase">Conditional Probability · P(&gt;80% Cross-Sell | ≥5 Purchases)</div>
+          <div class="text-3xl font-bold tabular-nums text-[var(--primary,#2563eb)]">35.1% <span class="text-sm font-normal text-[var(--muted-foreground,#475569)]">(0.351)</span></div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">
+            Given a customer makes <strong>5 or more purchases</strong> (385 customers), there is a <strong>35.1% probability</strong> (135 customers) they achieve &gt;80% cross-sell conversion.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] overflow-x-auto">
+          <div class="text-xs font-semibold text-[var(--muted-foreground,#475569)] mb-2">Frequent Buyers vs. High Cross-Sell Breakdown (N = 1,000)</div>
+          <svg viewBox="0 0 640 124" class="w-full min-w-[460px] h-auto" role="img" aria-label="Nested bar showing 385 frequent buyers containing all 135 high cross-sell customers">
+            <rect x="20" y="20" width="600" height="54" rx="10" fill="var(--border,#cbd5e1)" fill-opacity="0.45" stroke="var(--border,#cbd5e1)"/>
+            <rect x="20" y="20" width="231" height="54" rx="10" fill="var(--chart-1,#2563eb)" fill-opacity="0.25" stroke="var(--chart-1,#2563eb)" stroke-width="2"/>
+            <rect x="24" y="24" width="81" height="46" rx="8" fill="var(--success,#059669)" fill-opacity="0.32" stroke="var(--success,#059669)" stroke-width="2"/>
+            <text x="64" y="44" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="12" font-weight="bold">135 (&gt;80%)</text>
+            <text x="64" y="60" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="12">Cross-sell</text>
+            <text x="178" y="44" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="12" font-weight="bold">250 (≤80%)</text>
+            <text x="178" y="60" text-anchor="middle" fill="var(--foreground,#0f172a)" font-size="12">Cross-sell</text>
+            <text x="435" y="44" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12" font-weight="bold">615 Customers (&lt;5 purchases)</text>
+            <text x="435" y="60" text-anchor="middle" fill="var(--muted-foreground,#475569)" font-size="12">None exceeded 80% cross-sell</text>
+            <path d="M 20 80 L 20 86 L 251 86 L 251 80" fill="none" stroke="var(--primary,#2563eb)" stroke-width="1.5"/>
+            <text x="20" y="106" text-anchor="start" fill="var(--primary,#2563eb)" font-size="12" font-weight="bold">385 Frequent Buyers (≥5 purchases) — 135 of them (35.1%) exceed 80% cross-sell</text>
+          </svg>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] text-xs sm:text-sm text-[var(--muted-foreground,#475569)] space-y-2">
+          <div><strong class="text-[var(--foreground,#0f172a)]">Strategic Implication:</strong> Prioritize nurturing 1–4 purchase customers into repeat buyers, then target 5+ purchase customers with personalized bundles and complementary product offers. Analyze why only 35.1% of frequent buyers achieve 80%+ cross-sell conversion and optimize campaigns through controlled experiments.</div>
+          <div><strong class="text-[var(--foreground,#0f172a)]">Data Quality Note:</strong> Notebook check confirmed <span class="font-mono">cross_sell_conversion_rate</span> is decimal-scaled (max <span class="font-mono">0.9970</span>); threshold <span class="font-mono">&gt; 0.80</span> is the accurate representation of &gt;80%.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: COMPLETE Q1-Q10 ANALYTICAL MATRIX -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-5" data-title="13. Q1–Q10 Matrix">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 13 · Master Analytical Summary</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">All 10 Questions Mapped</span>
+        </div>
+
+        <h3 class="text-lg sm:text-xl font-bold">Complete Q1–Q10 Insights &amp; Stakeholder Actions</h3>
+
+        <div class="overflow-x-auto border border-[var(--card-border,#e2e8f0)] rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[var(--background,#f8fafc)] border-b border-[var(--card-border,#e2e8f0)]">
+              <tr>
+                <th class="p-2.5 font-semibold">Q#</th>
+                <th class="p-2.5 font-semibold">Focus</th>
+                <th class="p-2.5 font-semibold">Verified Output</th>
+                <th class="p-2.5 font-semibold">Key Analytical Insight</th>
+                <th class="p-2.5 font-semibold">Recommended Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border,#e2e8f0)]">
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--primary,#2563eb)]">Q1</td>
+                <td class="p-2.5">Age Range</td>
+                <td class="p-2.5 tabular-nums">18–65 (47 yrs)</td>
+                <td class="p-2.5 text-[var(--muted-foreground,#475569)]">Full working-age adult span</td>
+                <td class="p-2.5">Age-cohort density &amp; spend profiling</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--primary,#2563eb)]">Q2</td>
+                <td class="p-2.5">Spend Centrality</td>
+                <td class="p-2.5 tabular-nums">Mean $238.23 · Med $200 · Mode $240</td>
+                <td class="p-2.5 text-[var(--muted-foreground,#475569)]">Mean +19.1% above median; $240 tier cluster</td>
+                <td class="p-2.5">Forecast with median; threshold perks &gt;$240</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--primary,#2563eb)]">Q3</td>
+                <td class="p-2.5">Site Time Spread</td>
+                <td class="p-2.5 tabular-nums">Mean 45.17 · Var 277.78 · SD 16.67</td>
+                <td class="p-2.5 text-[var(--muted-foreground,#475569)]">CV ~36.9%; split quick vs. deep browsers</td>
+                <td class="p-2.5">Fast checkout + curated discovery tracks</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--primary,#2563eb)]">Q4</td>
+                <td class="p-2.5">Spend IQR</td>
+                <td class="p-2.5 tabular-nums">Q1 $120 · Q3 $320 · IQR $200</td>
+                <td class="p-2.5 text-[var(--muted-foreground,#475569)]">Wider upper core ($200–$320 vs $120–$200)</td>
+                <td class="p-2.5">3-tier CRM segmentation by quartiles</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--primary,#2563eb)]">Q5</td>
+                <td class="p-2.5">Time × Purchases</td>
+                <td class="p-2.5 tabular-nums">Pearson r = 0.9376</td>
+                <td class="p-2.5 text-[var(--muted-foreground,#475569)]">Very strong linear link (~87.9% R²)</td>
+                <td class="p-2.5">A/B test engagement &amp; sticky site UX</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--primary,#2563eb)]">Q6</td>
+                <td class="p-2.5">$450 Z-Score</td>
+                <td class="p-2.5 tabular-nums">Z = 1.36 (SD $155.94)</td>
+                <td class="p-2.5 text-[var(--muted-foreground,#475569)]">Above avg &amp; Q3; below Z&gt;2 ($550.11+)</td>
+                <td class="p-2.5">Nurture $450+ cohort into VIP tier</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--primary,#2563eb)]">Q7</td>
+                <td class="p-2.5">Spend Skewness</td>
+                <td class="p-2.5 tabular-nums">Right-skewed (&gt;0)</td>
+                <td class="p-2.5 text-[var(--muted-foreground,#475569)]">Long upper tail of heavy spenders</td>
+                <td class="p-2.5">Use median/IQR alongside mean for KPIs</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--primary,#2563eb)]">Q8</td>
+                <td class="p-2.5">&gt;5 Buys OR &gt;$300</td>
+                <td class="p-2.5 tabular-nums">39.6% (396/1,000)</td>
+                <td class="p-2.5 text-[var(--muted-foreground,#475569)]">139 overlap; 116 freq-only; 141 spend-only</td>
+                <td class="p-2.5">Tailored upsell vs. cadence campaigns</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--primary,#2563eb)]">Q9</td>
+                <td class="p-2.5">95% Mean Spend CI</td>
+                <td class="p-2.5 tabular-nums">$228.57 – $247.89 (±$9.66)</td>
+                <td class="p-2.5 text-[var(--muted-foreground,#475569)]">Tight ±4.05% error band at N=1,000</td>
+                <td class="p-2.5">Anchor quarterly revenue models to CI</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-[var(--primary,#2563eb)]">Q10</td>
+                <td class="p-2.5">≥5 Buys &amp; &gt;80% Cross-Sell</td>
+                <td class="p-2.5 tabular-nums">35.1% (135 / 385)</td>
+                <td class="p-2.5 text-[var(--muted-foreground,#475569)]">1 in 3 frequent buyers (≥5) exceed 80%</td>
+                <td class="p-2.5">Nurture 1–4× buyers; target 5+ with bundles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: STRATEGIC ROADMAP & NEXT STEPS -->
+      <section class="slide-card bg-[var(--card,#ffffff)] border border-[var(--border,#cbd5e1)] border-t-4 border-t-[var(--primary,#2563eb)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="14. Roadmap">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border,#e2e8f0)] pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary,#2563eb)]">Slide 14 · Strategic Roadmap &amp; Analytical Next Steps</span>
+          <span class="text-xs text-[var(--muted-foreground,#475569)]">Execution Plan</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] space-y-2">
+            <span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-[var(--success,#059669)] text-[var(--primary-foreground,#ffffff)]">Quick Wins (0–30 Days)</span>
+            <h4 class="text-sm font-bold pt-1">Targeting &amp; Thresholds</h4>
+            <ul class="text-xs text-[var(--muted-foreground,#475569)] space-y-1.5 list-disc pl-4">
+              <li>Deploy quartile-based CRM tags (≤$120 / $120–$320 / ≥$320).</li>
+              <li>Run cart-upsell tests at $250–$280 (just above the $240 mode).</li>
+              <li>Aim cross-sell bundles primarily at the 385 customers with ≥5 purchases.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] space-y-2">
+            <span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)]">Growth (30–90 Days)</span>
+            <h4 class="text-sm font-bold pt-1">Engagement &amp; VIP Conversion</h4>
+            <ul class="text-xs text-[var(--muted-foreground,#475569)] space-y-1.5 list-disc pl-4">
+              <li>Optimize site discovery &amp; session stickiness (leveraging <span class="font-mono">r = 0.9376</span>).</li>
+              <li>Convert the 116 frequent/lower-spend buyers via multi-item bundles.</li>
+              <li>Move $450+ (<span class="font-mono">Z ≥ 1.36</span>) customers into $550+ (<span class="font-mono">Z &gt; 2</span>) VIP loyalty.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] space-y-2">
+            <span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-[var(--warning,#d97706)] text-[var(--primary-foreground,#ffffff)]">Analytics Gaps</span>
+            <h4 class="text-sm font-bold pt-1">Recommended Follow-Ups</h4>
+            <ul class="text-xs text-[var(--muted-foreground,#475569)] space-y-1.5 list-disc pl-4">
+              <li>Analyze unexamined columns (<span class="font-mono">gender</span> and age-group brackets) vs. spend &amp; cross-sell.</li>
+              <li>Compute exact empirical percentiles &amp; skewness coefficient table.</li>
+              <li>Clarify measurement unit &amp; period for <span class="font-mono">time_spent_on_site</span> and <span class="font-mono">amount_spend</span>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--card-border,#e2e8f0)] bg-[var(--background,#f8fafc)] text-xs sm:text-sm text-[var(--muted-foreground,#475569)]">
+          <strong class="text-[var(--foreground,#0f172a)]">Decision Needed from Stakeholders:</strong> Approve quartile tier thresholds ($120 / $320) for Q1 CRM rollout and prioritize whether to test engagement-led frequency lift (Q5) or AOV bundle optimization above the $240 mode (Q2) first.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide-card'));
+      const gridPanel = document.getElementById('slideGridPanel');
+      const grid = document.getElementById('slideGrid');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const closeGridBtn = document.getElementById('closeGridBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const activeSlideLabel = document.getElementById('activeSlideLabel');
+      const progressBar = document.getElementById('progressBar');
+      const counter = document.getElementById('slideCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const toggleModeBtn = document.getElementById('toggleModeBtn');
+      const navControls = document.getElementById('navControls');
+
+      let current = 0;
+      let showAll = false;
+
+      const gridItems = slides.map((slide, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = slide.dataset.title || `Slide ${idx + 1}`;
+        btn.className = 'px-3 py-2 rounded-xl text-left text-xs font-medium border transition-colors cursor-pointer truncate';
+        btn.addEventListener('click', () => {
+          gridPanel.classList.add('hidden');
+          if (showAll) {
+            slide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            current = idx;
+            render();
+          }
+        });
+        grid.appendChild(btn);
+        return btn;
+      });
+
+      function render() {
+        slides.forEach((slide, idx) => {
+          const visible = showAll || idx === current;
+          slide.style.display = visible ? 'block' : 'none';
+          if (!showAll && idx === current) {
+            slide.classList.remove('slide-animate');
+            void slide.offsetWidth;
+            slide.classList.add('slide-animate');
+          }
+        });
+
+        gridItems.forEach((item, idx) => {
+          const active = !showAll && idx === current;
+          item.className = active
+            ? 'px-3 py-2 rounded-xl text-left text-xs font-semibold border border-[var(--primary,#2563eb)] bg-[var(--primary,#2563eb)] text-[var(--primary-foreground,#ffffff)] cursor-pointer truncate'
+            : 'px-3 py-2 rounded-xl text-left text-xs font-medium border border-[var(--border,#cbd5e1)] bg-[var(--background,#f8fafc)] text-[var(--foreground,#0f172a)] hover:border-[var(--primary,#2563eb)] cursor-pointer truncate';
+        });
+
+        const activeTitle = slides[current]?.dataset.title || `Slide ${current + 1}`;
+        activeSlideLabel.textContent = showAll ? `All ${slides.length} Slides View` : activeTitle;
+        progressBar.style.width = showAll ? '100%' : `${((current + 1) / slides.length) * 100}%`;
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        navControls.style.display = showAll ? 'none' : 'flex';
+        toggleModeBtn.textContent = showAll ? 'Single Slide' : 'All Slides';
+      }
+
+      overviewBtn.addEventListener('click', () => {
+        gridPanel.classList.toggle('hidden');
+      });
+
+      closeGridBtn.addEventListener('click', () => {
+        gridPanel.classList.add('hidden');
+      });
+
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        fullscreenBtn.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen';
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if (current > 0) { current--; render(); }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (current < slides.length - 1) { current++; render(); }
+      });
+
+      toggleModeBtn.addEventListener('click', () => {
+        showAll = !showAll;
+        gridPanel.classList.add('hidden');
+        render();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'g' || e.key === 'G') {
+          gridPanel.classList.toggle('hidden');
+          return;
+        }
+        if (e.key === 'f' || e.key === 'F') {
+          fullscreenBtn.click();
+          return;
+        }
+        if (showAll) return;
+        if ((e.key === 'ArrowRight' || e.key === ' ') && current < slides.length - 1) {
+          e.preventDefault();
+          current++;
+          render();
+        }
+        if (e.key === 'ArrowLeft' && current > 0) {
+          current--;
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
